@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>Science Day · Full Form Master</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --sky1:#04122b;--sky2:#0d2a52;--sky3:#1a5490;--sky4:#4a90b8;
+  --paper:#f8f2e4;--paper2:#f0e8d4;--paper3:#e8dcca;--paper4:#ddd0bc;
+  --pine1:#0b2010;--pine2:#153220;--pine3:#1e4a2a;--pine4:#2a6336;--pine5:#377845;
+  --ink:#1c120a;--red:#b83a1e;--gold:#c8860a;--cream:#fffcf2;
+  --shadow:rgba(0,0,0,0.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow-x:hidden;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--sky1);
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── SCENE ── */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;}
+
+.sky-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(175deg,
+    var(--sky1) 0%,
+    var(--sky2) 28%,
+    var(--sky3) 58%,
+    var(--sky4) 80%,
+    #7ab5cc 100%);
+}
+
+/* Stars */
+.stars{
+  position:absolute;top:0;left:0;width:100%;height:55%;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 15%, white, transparent),
+    radial-gradient(1px 1px at 25% 8%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 38% 20%, white, transparent),
+    radial-gradient(1px 1px at 50% 5%, rgba(255,255,255,.7), transparent),
+    radial-gradient(2px 2px at 62% 18%, white, transparent),
+    radial-gradient(1px 1px at 74% 10%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 85% 22%, white, transparent),
+    radial-gradient(1px 1px at 92% 8%, rgba(255,255,255,.9), transparent),
+    radial-gradient(1px 1px at 6% 35%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.5px 1.5px at 30% 40%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1px 1px at 55% 32%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 78% 38%, rgba(255,255,255,.5), transparent);
+}
+
+/* Moon */
+.moon{
+  position:absolute;top:7%;right:14%;
+  width:64px;height:64px;
+  background:radial-gradient(circle at 38% 38%, #fffef0, #fff8d0);
+  border-radius:50%;
+  box-shadow:0 0 0 3px rgba(255,248,180,.3),
+             0 0 25px rgba(255,248,150,.5),
+             0 0 60px rgba(255,240,100,.25);
+}
+.moon::after{
+  content:'';position:absolute;
+  top:10px;left:12px;width:16px;height:16px;
+  background:rgba(220,200,80,.15);
+  border-radius:50%;
+}
+
+/* Paper cut mountain layers */
+.cut-layer{
+  position:absolute;bottom:0;left:-2%;width:104%;
+  box-shadow:0 -4px 24px var(--shadow);
+}
+.c6{height:52%;background:var(--pine1);
+  clip-path:polygon(0 55%, 5 25%, 11 48%, 17 12%, 23 42%, 29 8%, 35 36%, 41 15%, 47 44%, 53 5%, 59 38%, 65 18%, 71 46%, 77 10%, 83 40%, 89 20%, 95 48%, 100 28%, 100 100%, 0 100%);}
+.c5{height:44%;background:var(--pine2);
+  clip-path:polygon(0 60%, 6 22%, 13 50%, 19 8%, 26 40%, 33 15%, 40 48%, 46 10%, 53 38%, 60 20%, 67 52%, 73 12%, 80 44%, 87 18%, 93 50%, 100 30%, 100 100%, 0 100%);}
+.c4{height:36%;background:var(--pine3);
+  clip-path:polygon(0 55%, 7 18%, 14 46%, 21 5%, 28 38%, 35 12%, 42 44%, 49 8%, 56 40%, 63 15%, 70 48%, 77 18%, 84 50%, 91 22%, 98 44%, 100 32%, 100 100%, 0 100%);}
+.c3{height:27%;background:var(--pine4);
+  clip-path:polygon(0 62%, 8 24%, 16 52%, 24 10%, 32 44%, 40 6%, 48 38%, 56 16%, 64 50%, 72 20%, 80 54%, 88 14%, 96 46%, 100 28%, 100 100%, 0 100%);}
+.c2{height:18%;background:var(--paper3);
+  clip-path:polygon(0 100%, 0 45%, 8 20%, 16 52%, 24 8%, 33 40%, 41 5%, 50 38%, 58 12%, 67 48%, 75 18%, 84 54%, 92 22%, 100 48%, 100 100%);}
+.c1{height:10%;background:var(--paper2);
+  clip-path:polygon(0 100%, 0 55%, 10 28%, 20 62%, 30 22%, 40 58%, 50 18%, 60 55%, 70 25%, 80 60%, 90 30%, 100 55%, 100 100%);}
+
+/* Snow caps on pine tips */
+.snow-caps{
+  position:absolute;bottom:0;left:-2%;width:104%;
+  height:52%;
+  background:none;
+  pointer-events:none;
+}
+
+/* Floating snow particles */
+.flake{
+  position:absolute;
+  pointer-events:none;
+  animation:snowfall linear infinite;
+  color:rgba(255,255,255,.7);
+  user-select:none;
+}
+@keyframes snowfall{
+  0%{transform:translateY(-30px) translateX(0) rotate(0deg);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:.6;}
+  100%{transform:translateY(100vh) translateX(30px) rotate(360deg);opacity:0;}
+}
+
+/* ── PROGRESS BAR ── */
+.prog-wrap{
+  position:fixed;top:0;left:0;right:0;height:4px;
+  background:rgba(255,255,255,.08);z-index:100;
+}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── PAPER CARD ── */
+.paper-card{
+  background:var(--paper);
+  border-radius:2px;
+  position:relative;
+  box-shadow:
+    3px 3px 0 var(--paper2),
+    6px 6px 0 var(--paper3),
+    10px 10px 0 var(--paper4),
+    14px 14px 28px rgba(0,0,0,.45);
+  border:1px solid rgba(0,0,0,.06);
+}
+
+/* Texture lines on paper */
+.paper-card::after{
+  content:'';position:absolute;inset:0;border-radius:2px;pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 24px,
+    rgba(0,0,0,.025) 24px,
+    rgba(0,0,0,.025) 25px
+  );
+}
+
+/* Torn paper top edge */
+.torn-edge{
+  position:absolute;top:-8px;left:0;right:0;height:12px;overflow:hidden;
+}
+.torn-edge::before{
+  content:'';position:absolute;
+  bottom:0;left:-1%;width:102%;height:14px;
+  background:var(--paper);
+  clip-path:polygon(
+    0% 100%, 1% 60%, 2% 90%, 3.5% 40%, 5% 75%, 6% 30%, 7.5% 65%, 9% 20%,
+    10.5% 55%, 12% 85%, 13.5% 35%, 15% 70%, 16.5% 25%, 18% 60%, 19.5% 90%,
+    21% 45%, 22.5% 75%, 24% 20%, 25.5% 65%, 27% 40%, 28.5% 80%, 30% 30%,
+    31.5% 70%, 33% 50%, 34.5% 85%, 36% 25%, 37.5% 60%, 39% 40%, 40.5% 75%,
+    42% 15%, 43.5% 55%, 45% 85%, 46.5% 35%, 48% 65%, 49.5% 20%, 51% 55%,
+    52.5% 80%, 54% 30%, 55.5% 65%, 57% 45%, 58.5% 80%, 60% 25%, 61.5% 60%,
+    63% 90%, 64.5% 40%, 66% 70%, 67.5% 20%, 69% 55%, 70.5% 85%, 72% 35%,
+    73.5% 65%, 75% 50%, 76.5% 80%, 78% 25%, 79.5% 60%, 81% 40%, 82.5% 75%,
+    84% 15%, 85.5% 55%, 87% 80%, 88.5% 35%, 90% 65%, 91.5% 20%, 93% 55%,
+    94.5% 85%, 96% 40%, 97.5% 70%, 100% 45%, 100% 100%
+  );
+}
+
+/* Washi tape */
+.washi{
+  position:absolute;
+  top:-12px;left:50%;
+  transform:translateX(-50%) rotate(-1.5deg);
+  width:64px;height:22px;
+  opacity:.85;
+  background:repeating-linear-gradient(
+    -45deg,
+    rgba(200,134,10,.4),
+    rgba(200,134,10,.4) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  background-color:rgba(240,180,60,.45);
+  z-index:2;
+}
+.washi-left{left:15%;transform:rotate(-3deg);}
+.washi-right{left:auto;right:10%;left:unset;transform:rotate(2deg);}
+
+/* Stamp badge */
+.stamp{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:2.5px solid var(--red);
+  padding:4px 14px;
+  font-family:'IM Fell English',serif;
+  font-size:10px;font-weight:400;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--red);
+  position:relative;
+}
+.stamp::before,.stamp::after{
+  content:'';position:absolute;
+  top:50%;width:7px;height:7px;
+  background:var(--paper);border-radius:50%;
+  transform:translateY(-50%);
+  box-shadow:0 0 0 2.5px var(--red);
+}
+.stamp::before{left:-6px;}
+.stamp::after{right:-6px;}
+
+/* Options */
+.opt{
+  width:100%;text-align:left;
+  padding:13px 15px;
+  background:rgba(255,255,255,.5);
+  border:1.5px solid rgba(0,0,0,.08);
+  border-radius:2px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  transition:all .2s cubic-bezier(.4,0,.2,1);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--ink);
+  box-shadow:2px 2px 0 rgba(0,0,0,.06);
+  position:relative;
+  z-index:1;
+}
+.opt:hover{
+  background:rgba(184,58,30,.07);
+  border-color:var(--red);
+  transform:translateX(8px);
+  box-shadow:3px 3px 0 rgba(0,0,0,.1);
+}
+.opt .badge{
+  width:30px;height:30px;min-width:30px;
+  border-radius:2px;
+  background:var(--red);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;
+  font-family:'Playfair Display',serif;
+  box-shadow:2px 2px 0 rgba(0,0,0,.15);
+  transition:background .2s;
+}
+.opt:hover .badge{background:var(--ink);}
+
+/* Divider */
+.ink-line{
+  width:50px;height:2px;
+  background:var(--red);
+  margin:12px auto;
+}
+
+/* Animations */
+@keyframes paperSlide{
+  from{opacity:0;transform:translateY(24px) rotate(.5deg);}
+  to{opacity:1;transform:translateY(0) rotate(0deg);}
+}
+@keyframes stampIn{
+  0%{opacity:0;transform:scale(1.6);}
+  60%{transform:scale(.92);}
+  100%{opacity:1;transform:scale(1);}
+}
+@keyframes peelIn{
+  from{opacity:0;transform:translateX(-20px);}
+  to{opacity:1;transform:translateX(0);}
+}
+.anim-paper{animation:paperSlide .4s cubic-bezier(.25,.8,.25,1) forwards;}
+.anim-stamp{animation:stampIn .45s cubic-bezier(.34,1.56,.64,1) forwards;}
+.anim-peel{animation:peelIn .35s ease forwards;}
+
+/* Corner fold */
+.corner-fold{
+  position:absolute;bottom:0;right:0;width:28px;height:28px;
+  background:linear-gradient(135deg, transparent 50%, var(--paper4) 50%);
+}
+.corner-fold::after{
+  content:'';position:absolute;
+  bottom:0;right:0;
+  border-style:solid;
+  border-width:0 0 28px 28px;
+  border-color:transparent transparent rgba(0,0,0,.08) transparent;
+}
+
+/* Postage holes */
+.perfs{
+  display:flex;gap:6px;
+  margin:10px 0;
+  padding:0 4px;
+}
+.perf{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--sky2);
+  flex-shrink:0;
+}
+
+/* Accuracy bar */
+.acc-bar-wrap{
+  height:8px;background:rgba(0,0,0,.08);
+  border-radius:1px;overflow:hidden;
+  margin:8px 0;
+}
+.acc-bar-fill{
+  height:100%;border-radius:1px;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width 1s ease;
+}
+
+/* Main container */
+#app{
+  position:relative;z-index:10;
+  width:100%;max-width:580px;
+  padding:20px 16px;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Scroll on small screens */
+@media(max-height:700px){
+  #app{align-items:flex-start;padding-top:32px;}
+}
+
+/* Image card with fallback */
+.img-card{
+  border-radius:2px;overflow:hidden;
+  border:1px solid rgba(0,0,0,.1);
+  position:relative;
+  background:linear-gradient(135deg,var(--pine4),var(--pine2));
+  min-height:90px;
+}
+.img-card img{
+  width:100%;height:90px;object-fit:cover;display:block;
+}
+.img-card .img-fallback{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.4);
+  font-size:2rem;gap:4px;
+}
+.img-card .img-fallback span{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.3);}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="sky-grad"></div>
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="cut-layer c6"></div>
+  <div class="cut-layer c5"></div>
+  <div class="cut-layer c4"></div>
+  <div class="cut-layer c3"></div>
+  <div class="cut-layer c2"></div>
+  <div class="cut-layer c1"></div>
+</div>
+
+<div class="prog-wrap"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+
+<div id="app"></div>
+
+<script>
+const Qs=[
+  {c:"NASA",q:"What does NASA stand for?",o:["National Aeronautics and Space Administration","National Air and Space Agency","North American Science Association","National Astronauts and Space Agency"]},
+  {c:"DNA",q:"What does DNA stand for?",o:["Deoxyribonucleic Acid","Dual Nucleic Acid","Dynamic Nucleus Agent","Deoxynuclear Acid"]},
+  {c:"RNA",q:"What does RNA stand for?",o:["Ribonucleic Acid","Radical Nucleic Acid","Ribosomal Neuron Agent","Reverse Nucleic Acid"]},
+  {c:"ATM",q:"What does ATM stand for?",o:["Automated Teller Machine","Automatic Transaction Method","Automated Transfer Machine","All Time Money"]},
+  {c:"WHO",q:"What does WHO stand for?",o:["World Health Organization","World Human Organization","Worldwide Health Order","World Help Organization"]},
+  {c:"UNESCO",q:"What does UNESCO stand for?",o:["United Nations Education, Science and Culture Organization","Universal National Science and Education Council","United Nations Scientific Education Committee","Union of Nations Education Science Order"]},
+  {c:"IMF",q:"What does IMF stand for?",o:["International Monetary Fund","International Money Federation","Income Monetary Fund","International Market Fund"]},
+  {c:"LED",q:"What does LED stand for?",o:["Light Emitting Diode","Light Emitting Device","Luminous Electric Device","Light Electric Diode"]},
+  {c:"UV",q:"What does UV stand for?",o:["Ultra Violet","Ultra Visible","Universal Voltage","Ultra Vacuum"]},
+  {c:"HIV",q:"What does HIV stand for?",o:["Human Immunodeficiency Virus","Human Infection Virus","Human Immunity Virus","Health Infection Virus"]},
+  {c:"AI",q:"What does AI stand for?",o:["Artificial Intelligence","Automated Intelligence","Artificial Input","Automated Input"]},
+  {c:"OPEC",q:"What does OPEC stand for?",o:["Organization of Petroleum Exporting Countries","Oil Producing Economic Council","Organization of Petroleum Economic Countries","Oil Production Exporting Council"]},
+  {c:"GPS",q:"What does GPS stand for?",o:["Global Positioning System","Geographical Positioning Service","Global Position Service","Geographical Planet System"]},
+  {c:"ICMR",q:"What does ICMR stand for?",o:["Indian Council of Medical Research","International Council of Medicine Research","Indian Centre of Medical Research","International Council of Medical Resources"]},
+  {c:"FAQ",q:"What does FAQ stand for?",o:["Frequently Asked Questions","Fast Answer Questions","Frequently Answered Questions","Fast Asked Queries"]},
+  {c:"PDF",q:"What does PDF stand for?",o:["Portable Document Format","Printable Document Format","Programmed Document File","Portable Data File"]},
+  {c:"PCB",q:"What does PCB stand for?",o:["Printed Circuit Board","Primary Circuit Board","Printed Control Board","Primary Control Board"]},
+  {c:"ECG",q:"What does ECG stand for?",o:["Electrocardiograph","Electronic Cardio Graph","Electro Cardiac Gauge","Electric Cardio Graph"]},
+  {c:"NGO",q:"What does NGO stand for?",o:["Non-Governmental Organization","National Government Organization","National General Organization","Non-Government Order"]},
+  {c:"RAM",q:"What does RAM stand for?",o:["Random Access Memory","Rapid Access Memory","Read Access Memory","Random Automatic Memory"]},
+  {c:"MRI",q:"What does MRI stand for?",o:["Magnetic Resonance Imaging","Magnetic Radiation Imaging","Magnetic Response Instrument","Magnetic Resonance Instrument"]},
+  {c:"COVID",q:"What does COVID stand for?",o:["Coronavirus Disease","Corona Viral Infection Disease","Corona Virus International Disease","Coronavirus Viral Infection"]},
+  {c:"CDC",q:"What does CDC stand for?",o:["Centers for Disease Control and Prevention","Central Disease Committee","Control Disease Center","Central Development Council"]},
+  {c:"FBI",q:"What does FBI stand for?",o:["Federal Bureau of Investigation","Federal Banking Institution","First Bureau of Intelligence","Federal Bureau of Information"]},
+  {c:"CIA",q:"What does CIA stand for?",o:["Central Intelligence Agency","Central International Agency","Central Investigation Authority","Central Information Agency"]},
+  {c:"NIT",q:"What does NIT stand for?",o:["National Institute of Technology","National Industrial Training","National Innovation Trust","National Institute of Training"]},
+  {c:"AIIMS",q:"What does AIIMS stand for?",o:["All India Institute of Medical Sciences","All International Institute of Medical Science","Advanced Institute of Medical Studies","All India Institute of Medicine"]},
+  {c:"GDP",q:"What does GDP stand for?",o:["Gross Domestic Product","General Domestic Production","Gross Development Product","General Development Program"]},
+  {c:"UNICEF",q:"What does UNICEF stand for?",o:["United Nations International Children's Emergency Fund","United Nations International Child Education Fund","United Nations International Charity for Education Fund","United Nations International Children Education Foundation"]},
+  {c:"BSE",q:"What does BSE stand for?",o:["Bombay Stock Exchange","Bank Stock Exchange","Bombay Securities Enterprise","Basic Stock Exchange"]},
+  {c:"NABARD",q:"What does NABARD stand for?",o:["National Bank for Agriculture and Rural Development","National Board for Agriculture and Rural Development","National Agricultural Banking and Rural Development","National Agriculture Bank and Resources Development"]},
+  {c:"ISRO",q:"What does ISRO stand for?",o:["Indian Space Research Organisation","International Space Research Organization","Indian Satellite Research Organisation","Indian Scientific Research Organization"]},
+  {c:"IRDAI",q:"What does IRDAI stand for?",o:["Insurance Regulatory and Development Authority of India","Indian Regulatory and Development Authority","Insurance Research and Development Authority","Indian Regulatory Development Association"]},
+  {c:"BJP",q:"What does BJP stand for?",o:["Bharatiya Janata Party","Bharatiya Justice Party","Bharat Janata Party","Bharatiya Janta Party"]},
+  {c:"INC",q:"What does INC stand for?",o:["Indian National Congress","Indian National Committee","International National Congress","Indian National Council"]},
+  {c:"ICICI",q:"What does ICICI stand for?",o:["Industrial Credit and Investment Corporation of India","Indian Credit and Investment Corporation","Industrial Credit & Insurance Corporation of India","Indian Corporate Investment Corporation"]},
+  {c:"RBI",q:"What does RBI stand for?",o:["Reserve Bank of India","Regional Bank of India","Reserve Bureau of India","Regional Bureau of India"]},
+  {c:"SEBI",q:"What does SEBI stand for?",o:["Securities and Exchange Board of India","Stock Exchange Board of India","Securities Exchange Board of India","Securities and Equity Board of India"]},
+  {c:"PSU",q:"What does PSU stand for?",o:["Public Sector Undertaking","Private Sector Union","Public Service Unit","Public Sector Union"]},
+  {c:"OTT",q:"What does OTT stand for in media?",o:["Over The Top","On The Television","Over The Telecast","On The Top"]},
+  {c:"VPN",q:"What does VPN stand for?",o:["Virtual Private Network","Virtual Personal Network","Very Private Network","Virtual Public Network"]},
+  {c:"NCR",q:"What does NCR stand for?",o:["National Capital Region","National City Region","National Central Region","National Corporate Region"]},
+  {c:"ITBP",q:"What does ITBP stand for?",o:["Indo-Tibetan Border Police","Indian Territorial Border Police","Indo-Territorial Border Police","Indian Tibetan Border Patrol"]},
+  {c:"NPTEL",q:"What does NPTEL stand for?",o:["National Programme on Technology Enhanced Learning","National Project for Technical Education Learning","National Platform for Technology Education","National Program for Technical Engineering Learning"]},
+  {c:"AICTE",q:"What does AICTE stand for?",o:["All India Council for Technical Education","Association of Indian Council for Technical Education","All India Committee for Technical Education","All India Council of Technology Education"]},
+  {c:"CNG",q:"What does CNG stand for?",o:["Compressed Natural Gas","Compressed Neutral Gas","Compressed New Gas","Clean Natural Gas"]},
+  {c:"UN",q:"What does UN stand for?",o:["United Nations","Universal Nation","United Network","Universal Nations"]},
+  {c:"NGC",q:"What does NGC stand for?",o:["New General Catalogue","National General Catalogue","New Galaxy Collection","National Galactic Centre"]},
+  {c:"USB",q:"What does USB stand for?",o:["Universal Serial Bus","Universal System Bus","Unified Serial Bus","Universal Storage Bus"]},
+  {c:"PIN",q:"What does PIN stand for?",o:["Personal Identification Number","Private Identification Number","Personal Identity Number","Private Identity Number"]},
+  {c:"URL",q:"What does URL stand for?",o:["Uniform Resource Locator","Universal Resource Locator","Unified Resource Link","Uniform Resource Link"]},
+  {c:"WWW",q:"What does WWW stand for?",o:["World Wide Web","World Web Wide","Wide World Web","Web World Wide"]},
+  {c:"CPU",q:"What does CPU stand for?",o:["Central Processing Unit","Central Power Unit","Core Processing Unit","Central Program Unit"]},
+  {c:"GPU",q:"What does GPU stand for?",o:["Graphics Processing Unit","General Processing Unit","Graphic Power Unit","Graphics Program Unit"]},
+  {c:"HTML",q:"What does HTML stand for?",o:["Hyper Text Markup Language","Hyper Text Modeling Language","High Text Markup Language","Hyper Transfer Markup Language"]},
+  {c:"HTTP",q:"What does HTTP stand for?",o:["Hyper Text Transfer Protocol","Hyper Transfer Text Protocol","High Text Transfer Protocol","Hyper Text Transmission Protocol"]},
+  {c:"HTTPS",q:"What does HTTPS stand for?",o:["Hyper Text Transfer Protocol Secure","Hyper Text Transfer Protocol Safe","Hyper Transfer Text Protocol Secure","Hyper Text Transmission Protocol Secure"]},
+  {c:"IP",q:"What does IP stand for?",o:["Internet Protocol","Internal Protocol","Internet Program","Internal Process"]},
+  {c:"SMS",q:"What does SMS stand for?",o:["Short Message Service","Simple Message Service","System Message Service","Short Mail Service"]},
+  {c:"LCD",q:"What does LCD stand for?",o:["Liquid Crystal Display","Light Crystal Display","Liquid Control Display","Light Control Display"]},
+  {c:"ICAR",q:"What does ICAR stand for?",o:["Indian Council of Agricultural Research","Indian Committee for Agriculture Research","International Council of Agricultural Research","Indian Centre for Agricultural Research"]},
+  {c:"DRDO",q:"What does DRDO stand for?",o:["Defence Research and Development Organisation","Defence Research and Development Office","Department of Research and Defence Organisation","Defence Research Department Organisation"]},
+  {c:"CSIR",q:"What does CSIR stand for?",o:["Council of Scientific and Industrial Research","Central Scientific and Industrial Research","Committee for Scientific Industrial Research","Council of Science and Industrial Research"]},
+  {c:"HDFC",q:"What does HDFC stand for?",o:["Housing Development Finance Corporation","Housing Development Fund Council","Housing Department Finance Corporation","Housing Development Finance Council"]},
+  {c:"IRCTC",q:"What does IRCTC stand for?",o:["Indian Railway Catering and Tourism Corporation","Indian Railways Catering and Travel Corporation","Indian Railway Corporate Travel Corporation","Indian Railways Catering and Transport Corporation"]},
+  {c:"ONGC",q:"What does ONGC stand for?",o:["Oil and Natural Gas Corporation","Oil National Gas Corporation","Organisation of Natural Gas Corporation","Oil and National Gas Council"]},
+  {c:"BHEL",q:"What does BHEL stand for?",o:["Bharat Heavy Electricals Limited","Bharat Heavy Engineering Limited","Bharat Hydro Electrical Limited","Bharat Heavy Energy Limited"]},
+  {c:"NDRF",q:"What does NDRF stand for?",o:["National Disaster Response Force","National Defence Rescue Force","National Disaster Relief Force","National Defence Response Force"]},
+  {c:"NITI",q:"What does NITI (Aayog) stand for?",o:["National Institution for Transforming India","National Institute for Transforming India","National Innovation for Technology in India","National India Technology Institute"]},
+  {c:"AIDS",q:"What does AIDS stand for?",o:["Acquired Immunodeficiency Syndrome","Advanced Immunodeficiency Syndrome","Acquired Infection Disease Syndrome","Advanced Infection Disease System"]},
+  {c:"GST",q:"What does GST stand for?",o:["Goods and Services Tax","General Service Tax","Government Service Tax","General Supply Tax"]},
+  {c:"PMO",q:"What does PMO stand for?",o:["Prime Minister's Office","Prime Minister Organisation","Public Minister Office","Prime Ministry Office"]},
+  {c:"NHAI",q:"What does NHAI stand for?",o:["National Highways Authority of India","National Highways Association of India","National Highway Administration of India","National Highways Authority Initiative"]},
+  {c:"IRDA",q:"What does IRDA stand for?",o:["Insurance Regulatory and Development Authority","Insurance Research and Development Authority","Indian Regulatory Development Authority","Insurance Regulatory Development Agency"]},
+  {c:"NBCC",q:"What does NBCC stand for?",o:["National Buildings Construction Corporation","National Board for Construction Corporation","National Bureau of Construction Council","National Building Corporate Council"]},
+  {c:"RTE",q:"What does RTE stand for?",o:["Right to Education","Right to Environment","Rules for Education","Right to Employment"]},
+  {c:"NGT",q:"What does NGT stand for?",o:["National Green Tribunal","National Government Tribunal","National Governance Tribunal","National Green Team"]},
+  {c:"PMAY",q:"What does PMAY stand for?",o:["Pradhan Mantri Awas Yojana","Prime Minister Affordable Housing Yojana","Pradhan Mantri Awas Yatra","Prime Minister Awas Yojana"]},
+  {c:"FSSAI",q:"What does FSSAI stand for?",o:["Food Safety and Standards Authority of India","Food Standards and Safety Association of India","Food Safety Service Authority of India","Food Safety and Service Administration of India"]},
+  {c:"AERA",q:"What does AERA stand for?",o:["Airports Economic Regulatory Authority","Airports Energy Regulatory Authority","Aviation Economic Regulation Authority","Airports Environmental Regulatory Authority"]},
+  {c:"DBT",q:"What does DBT stand for?",o:["Department of Biotechnology","Department of Bio Technology","Development of Biotechnology","Directorate of Bio Technology"]},
+  {c:"ICAI",q:"What does ICAI stand for?",o:["Institute of Chartered Accountants of India","Indian Council of Accountants Institute","Institute of Chartered Accounting India","Indian Chartered Accountants Institute"]},
+  {c:"MCA",q:"What does MCA stand for?",o:["Ministry of Corporate Affairs","Ministry of Commerce and Accounts","Ministry of Chartered Affairs","Ministry of Corporate Administration"]},
+  {c:"BIS",q:"What does BIS stand for?",o:["Bureau of Indian Standards","Board of Indian Standards","Bureau of International Standards","Board of Industrial Standards"]},
+  {c:"NPCI",q:"What does NPCI stand for?",o:["National Payments Corporation of India","National Payment Council of India","National Processing Corporation of India","National Payment Corporation International"]},
+  {c:"DRDA",q:"What does DRDA stand for?",o:["District Rural Development Agency","Development Rural District Agency","District Resource Development Agency","Development and Rural District Administration"]},
+  {c:"H1N1",q:"H1N1 is commonly associated with which virus?",o:["Influenza Virus (Swine Flu)","Human Virus Type H1","Hemagglutinin Neuraminidase Virus","High Infection Virus N1"]},
+  {c:"H₂O",q:"What does the chemical formula H₂O stand for?",o:["Water","Hydrogen Oxide","Hydro Oxygen","Hydrogen Dioxide"]},
+  {c:"CO₂",q:"What does the chemical formula CO₂ stand for?",o:["Carbon Dioxide","Carbon Oxygen","Carbon Two Oxide","Carbon Oxyde"]},
+  {c:"NABL",q:"What does NABL stand for?",o:["National Accreditation Board for Testing and Calibration Laboratories","National Accreditation Board for Laboratories","National Board for Accredited Labs","National Association of Testing and Labs"]},
+  {c:"PETA",q:"What does PETA stand for?",o:["People for the Ethical Treatment of Animals","People for Environmental Treatment of Animals","People for Ethical Treatment Association","People for Education and Treatment of Animals"]},
+  {c:"GSI",q:"What does GSI stand for?",o:["Geological Survey of India","Geological Society of India","Government Survey of India","Geological Science Institute"]},
+  {c:"ISDC",q:"What does ISDC stand for?",o:["Indian Space Data Centre","Indian Satellite Data Centre","International Space Data Centre","Indian Space Development Council"]},
+  {c:"CPCB",q:"What does CPCB stand for?",o:["Central Pollution Control Board","Central Public Control Board","Central Pollution Council Board","Central Pollution Commission Board"]},
+  {c:"GAIL",q:"What does GAIL stand for?",o:["Gas Authority of India Limited","Gas and Industrial Limited","Gas Authority India Limited","Gas Association of India Limited"]},
+  {c:"NSP",q:"What does NSP stand for?",o:["National Scholarship Portal","National Science Portal","National School Programme","National Scholarship Program"]},
+  {c:"FICCI",q:"What does FICCI stand for?",o:["Federation of Indian Chambers of Commerce and Industry","Federation of Indian Commerce and Industry","Federation of Indian Chamber Commerce","Federation of Indian Companies and Industry"]},
+  {c:"IMD",q:"What does IMD stand for?",o:["India Meteorological Department","Indian Meteorology Department","International Meteorological Department","India Meteorology Directorate"]},
+  {c:"NHRC",q:"What does NHRC stand for?",o:["National Human Rights Commission","National Human Rights Council","National Health Rights Commission","National Human Regulation Commission"]},
+  {c:"ISPF",q:"What does ISPF stand for?",o:["Indian Space Policy Forum","Indian Satellite Policy Forum","Indian Space Planning Forum","Indian Space Programme Forum"]}
+];
+
+// Shuffle util
+const sfl=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+
+let S={qs:[],idx:0,score:0,view:'START',ok:false};
+
+function init(){
+  const shuffQ=sfl(Qs);
+  S.qs=shuffQ.map(q=>{
+    const correct=q.o[0];
+    const shuffled=sfl(q.o);
+    return{code:q.c,question:q.q,options:shuffled,correctIdx:shuffled.indexOf(correct)};
+  });
+  S.idx=0;S.score=0;S.view='PLAY';
+  render();
+}
+
+function answer(i){
+  const q=S.qs[S.idx];
+  S.ok=(i===q.correctIdx);
+  if(S.ok)S.score++;
+  S.view='FEEDBACK';
+  render();
+}
+
+function next(){
+  const n=S.idx+1;
+  if(n%5===0&&n<S.qs.length){S.idx=n;S.view='MILESTONE';}
+  else if(n>=S.qs.length){S.view='FINAL';}
+  else{S.idx=n;S.view='PLAY';}
+  render();
+}
+
+function render(){
+  const app=document.getElementById('app');
+  const pr=document.getElementById('prog');
+  pr.style.width=S.qs.length?`${(S.idx/S.qs.length)*100}%`:'0%';
+
+  const perfs=(n)=>`<div class="perfs">${Array(n).fill('<div class="perf"></div>').join('')}</div>`;
+
+  switch(S.view){
+
+    case 'START':
+      app.innerHTML=`
+      <div class="paper-card anim-paper" style="padding:42px 32px 36px;max-width:500px;position:relative;">
+        <div class="torn-edge"></div>
+        <div class="washi washi-left"></div>
+        <div class="washi washi-right"></div>
+        <div style="text-align:center;margin-bottom:24px;">
+          <div class="stamp" style="margin-bottom:18px;">National Science Day</div>
+          ${perfs(12)}
+        </div>
+        <div style="text-align:center;margin-bottom:24px;">
+          <div style="font-family:'IM Fell English',serif;font-size:11px;letter-spacing:5px;color:#999;text-transform:uppercase;margin-bottom:10px;">The Grand</div>
+          <h1 style="font-family:'Playfair Display',serif;font-size:3.4rem;font-weight:900;color:var(--ink);line-height:1.05;margin-bottom:4px;">
+            Full Form<br/><em style="color:var(--red);font-style:italic;">Challenge</em>
+          </h1>
+          <div class="ink-line"></div>
+          <p style="color:#777;font-size:13.5px;line-height:1.7;margin-bottom:4px;">
+            <strong style="color:var(--ink);">${Qs.length} Acronyms</strong> · Questions & options randomized<br/>
+            Set of 5 questions · Milestone every 5
+          </p>
+        </div>
+        <div style="display:flex;justify-content:center;gap:14px;margin:18px 0;font-size:1.4rem;opacity:.18;letter-spacing:4px;">❄ ✦ ❋ ✦ ❄</div>
+        ${perfs(12)}
+        <button onclick="init()"
+          style="width:100%;padding:16px;background:var(--red);color:white;border:none;border-radius:2px;
+                 font-family:'Playfair Display',serif;font-size:18px;font-weight:700;cursor:pointer;
+                 letter-spacing:3px;text-transform:uppercase;
+                 box-shadow:4px 4px 0 rgba(0,0,0,.18);
+                 transition:all .15s;margin-top:4px;"
+          onmouseover="this.style.background='var(--ink)';this.style.transform='translateY(-2px)'"
+          onmouseout="this.style.background='var(--red)';this.style.transform=''">
+          Begin ❄
+        </button>
+        <div class="corner-fold"></div>
+      </div>`;
+      break;
+
+    case 'PLAY':{
+      const q=S.qs[S.idx];
+      const set=Math.floor(S.idx/5)+1;
+      const totalSets=Math.ceil(S.qs.length/5);
+      app.innerHTML=`
+      <div style="max-width:560px;width:100%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 2px;">
+          <span style="color:rgba(255,255,255,.55);font-size:11px;letter-spacing:4px;font-family:'IM Fell English',serif;text-transform:uppercase;">Set ${set}/${totalSets}</span>
+          <span style="color:rgba(255,255,255,.4);font-size:12px;">${S.idx+1} / ${S.qs.length}</span>
+          <span style="color:rgba(255,255,255,.55);font-size:11px;letter-spacing:2px;font-family:'IM Fell English',serif;">Score · ${S.score}</span>
+        </div>
+        <div class="paper-card anim-paper" style="padding:28px 22px 24px;position:relative;">
+          <div class="torn-edge"></div>
+          <div class="washi"></div>
+          <div style="text-align:center;margin-bottom:22px;padding-top:8px;">
+            <div style="font-family:'IM Fell English',serif;font-size:10px;letter-spacing:4px;color:var(--red);text-transform:uppercase;margin-bottom:8px;">Acronym</div>
+            <div style="font-family:'Playfair Display',serif;font-size:4.2rem;font-weight:900;color:var(--ink);line-height:1;letter-spacing:6px;">${q.code}</div>
+            <div class="ink-line"></div>
+            <p style="color:#666;font-size:13.5px;font-weight:500;line-height:1.55;">${q.question}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            ${q.options.map((opt,i)=>`
+              <button class="opt" onclick="answer(${i})">
+                <span class="badge">${String.fromCharCode(65+i)}</span>
+                <span style="flex:1;line-height:1.4;">${opt}</span>
+              </button>`).join('')}
+          </div>
+          <div class="corner-fold"></div>
+        </div>
+      </div>`;
+      break;}
+
+    case 'FEEDBACK':{
+      const q=S.qs[S.idx];
+      const correct=q.options[q.correctIdx];
+      app.innerHTML=`
+      <div style="max-width:520px;width:100%;">
+        <div class="paper-card anim-stamp" style="padding:36px 28px 28px;text-align:center;position:relative;">
+          <div class="torn-edge"></div>
+          <div class="washi" style="background-color:${S.ok?'rgba(40,167,69,.35)':'rgba(184,58,30,.35)'};"></div>
+          <div style="font-size:3.2rem;margin-bottom:10px;">${S.ok?'✓':'✗'}</div>
+          <div style="display:inline-block;padding:6px 20px;border:2px solid ${S.ok?'#28a745':'#b83a1e'};
+                      color:${S.ok?'#28a745':'#b83a1e'};
+                      font-family:'Playfair Display',serif;font-size:1.2rem;
+                      font-weight:700;letter-spacing:2px;margin-bottom:20px;">
+            ${S.ok?'CORRECT':'WRONG'}
+          </div>
+          <p style="color:#888;font-size:13px;font-family:'IM Fell English',serif;margin-bottom:12px;">
+            Full form of <strong style="color:var(--ink);font-size:15px;">${q.code}</strong> is:
+          </p>
+          <div style="background:rgba(184,58,30,.05);border:1.5px solid rgba(184,58,30,.18);
+                      border-radius:2px;padding:18px 20px;margin-bottom:22px;">
+            <p style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;
+                      color:var(--red);line-height:1.45;">${correct}</p>
+          </div>
+          <button onclick="next()"
+            style="width:100%;padding:14px;background:var(--ink);color:var(--paper);border:none;
+                   border-radius:2px;font-family:'Playfair Display',serif;font-size:17px;
+                   font-weight:700;cursor:pointer;letter-spacing:3px;
+                   box-shadow:4px 4px 0 rgba(0,0,0,.14);transition:background .15s;"
+            onmouseover="this.style.background='var(--red)'"
+            onmouseout="this.style.background='var(--ink)'">
+            CONTINUE →
+          </button>
+          <div class="corner-fold"></div>
+        </div>
+      </div>`;
+      break;}
+
+    case 'MILESTONE':{
+      const setNum=S.idx/5;
+      const totalSets=Math.ceil(S.qs.length/5);
+      const acc=Math.round((S.score/S.idx)*100);
+      app.innerHTML=`
+      <div style="max-width:480px;width:100%;">
+        <div class="paper-card anim-stamp" style="padding:40px 28px 32px;text-align:center;position:relative;">
+          <div class="torn-edge"></div>
+          <div class="washi washi-left"></div>
+          <div class="washi washi-right"></div>
+          <div style="position:absolute;top:22px;left:18px;font-size:1.3rem;opacity:.12;">❄✦❄</div>
+          <div style="position:absolute;top:22px;right:18px;font-size:1.3rem;opacity:.12;">❄✦❄</div>
+          ${perfs(10)}
+          <div style="font-size:2.8rem;margin:10px 0 4px;">🏆</div>
+          <div class="stamp" style="margin:8px 0 14px;display:inline-flex;">Set ${setNum} of ${totalSets}</div>
+          <h2 style="font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;
+                     color:var(--ink);margin-bottom:4px;">Set Complete!</h2>
+          <div class="ink-line"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px;">
+            <div style="background:rgba(184,58,30,.05);border:1px solid rgba(184,58,30,.15);
+                        border-radius:2px;padding:14px 10px;">
+              <div style="font-size:10px;color:#999;letter-spacing:3px;text-transform:uppercase;
+                          font-family:'IM Fell English',serif;margin-bottom:4px;">Score</div>
+              <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--ink);">${S.score}</div>
+            </div>
+            <div style="background:rgba(184,58,30,.05);border:1px solid rgba(184,58,30,.15);
+                        border-radius:2px;padding:14px 10px;">
+              <div style="font-size:10px;color:#999;letter-spacing:3px;text-transform:uppercase;
+                          font-family:'IM Fell English',serif;margin-bottom:4px;">Accuracy</div>
+              <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--red);">${acc}%</div>
+            </div>
+          </div>
+          <div class="acc-bar-wrap"><div class="acc-bar-fill" id="ab" style="width:0%"></div></div>
+          ${perfs(10)}
+          <button onclick="S.view='PLAY';render();"
+            style="width:100%;padding:14px;background:var(--red);color:white;border:none;
+                   border-radius:2px;font-family:'Playfair Display',serif;font-size:17px;
+                   font-weight:700;cursor:pointer;letter-spacing:3px;margin-top:8px;
+                   box-shadow:4px 4px 0 rgba(0,0,0,.14);transition:background .15s;"
+            onmouseover="this.style.background='var(--ink)'"
+            onmouseout="this.style.background='var(--red)'">
+            NEXT SET ❄
+          </button>
+          <div class="corner-fold"></div>
+        </div>
+      </div>`;
+      setTimeout(()=>{const el=document.getElementById('ab');if(el)el.style.width=acc+'%';},100);
+      break;}
+
+    case 'FINAL':{
+      const pct=Math.round((S.score/S.qs.length)*100);
+      const grade=pct>=90?'Extraordinary! 🌟':pct>=75?'Excellent! ⭐':pct>=60?'Well Done! 👍':pct>=40?'Good Effort! 📖':'Keep Learning! 🌱';
+      app.innerHTML=`
+      <div style="max-width:500px;width:100%;">
+        <div class="paper-card anim-stamp" style="padding:44px 32px 36px;text-align:center;position:relative;">
+          <div class="torn-edge"></div>
+          <div class="washi washi-left"></div>
+          <div class="washi washi-right"></div>
+          ${perfs(14)}
+          <div class="stamp" style="margin:10px 0 18px;display:inline-flex;">Final Result</div>
+          <div style="font-family:'Playfair Display',serif;font-size:6.5rem;font-weight:900;
+                      color:var(--ink);line-height:1;margin:4px 0;">${S.score}</div>
+          <div class="ink-line"></div>
+          <p style="color:#888;font-size:14px;margin-bottom:6px;">out of ${S.qs.length} acronyms</p>
+          <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;
+                      color:var(--red);margin:8px 0 4px;">${pct}% Accuracy</div>
+          <p style="font-family:'IM Fell English',serif;font-size:1.1rem;color:#666;
+                    font-style:italic;margin-bottom:20px;">${grade}</p>
+          <div class="acc-bar-wrap" style="margin-bottom:20px;">
+            <div class="acc-bar-fill" id="abf" style="width:0%"></div>
+          </div>
+          ${perfs(14)}
+          <button onclick="location.reload()"
+            style="width:100%;padding:15px;background:var(--ink);color:var(--paper);border:none;
+                   border-radius:2px;font-family:'Playfair Display',serif;font-size:17px;
+                   font-weight:700;cursor:pointer;letter-spacing:3px;
+                   box-shadow:4px 4px 0 rgba(0,0,0,.16);transition:background .15s;"
+            onmouseover="this.style.background='var(--red)'"
+            onmouseout="this.style.background='var(--ink)'">
+            PLAY AGAIN ❄
+          </button>
+          <div class="corner-fold"></div>
+        </div>
+      </div>`;
+      setTimeout(()=>{const el=document.getElementById('abf');if(el)el.style.width=pct+'%';},200);
+      break;}
+  }
+}
+
+// Falling snow
+(function(){
+  const scene=document.querySelector('.scene');
+  const chars=['❄','·','*','✦','❋','•'];
+  for(let i=0;i<35;i++){
+    const f=document.createElement('div');
+    f.className='flake';
+    const size=Math.random()*14+7;
+    f.style.cssText=`
+      color:rgba(255,255,255,${Math.random()*.5+.15});
+      font-size:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*-20}%;
+      animation-duration:${Math.random()*10+8}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    f.textContent=chars[Math.floor(Math.random()*chars.length)];
+    scene.appendChild(f);
+  }
+})();
+
+render();
+</script>
+</body>
+</html>
